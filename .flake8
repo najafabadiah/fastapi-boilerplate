@@ -1,0 +1,39 @@
+[flake8]
+; Maximum line length
+max-line-length = 100
+
+; Directories to skip
+exclude =
+    .venv,
+    migrations,
+    __pycache__,
+    .git,
+    .mypy_cache,
+    .pytest_cache,
+    build,
+    dist,
+    *.egg-info
+
+; Error codes to ignore
+; E203: Whitespace before ':'
+; W503: Line break before binary operator
+; D212: Multi-line docstring summary should start at the first line
+; B008: Do not perform function calls in argument defaults — false positive for
+;       FastAPI's Depends(), Query(), Path(), etc. which are designed for this use
+ignore = E203, W503, D212, B008
+
+; Maximum function complexity
+max-complexity = 10
+
+; Docstring style (requires flake8-docstrings plugin)
+; Install with: pip install flake8-docstrings
+docstring-convention = google
+
+; Per-file ignores for special cases
+per-file-ignores =
+    ; F401: Allow unused imports in __init__.py (re-exports)
+    __init__.py:F401
+    ; F403: Allow star imports in __init__.py
+    __init__.py:F403
+    ; T201: Allow print statements in scripts
+    scripts/*:T201

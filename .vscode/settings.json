@@ -1,0 +1,45 @@
+{
+    // Python interpreter
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe", // Windows
+    // "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python", // macOS/Linux
+    // Formatting
+    "editor.formatOnSave": true,
+    "editor.formatOnPaste": false,
+    "[python]": {
+        "editor.defaultFormatter": "ms-python.black-formatter",
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+            "source.organizeImports": "explicit"
+        }
+    },
+    // Black formatter (config in pyproject.toml)
+    // isort - Import sorting (config in pyproject.toml)
+    // Flake8 - Linting (reads from .flake8 file automatically)
+    "flake8.enabled": true,
+    // Mypy - Type checking
+    "mypy-type-checker.args": [
+        "--config-file=${workspaceFolder}/pyproject.toml"
+    ],
+    // Type checking
+    "python.analysis.typeCheckingMode": "standard",
+    // Testing with pytest
+    "python.testing.pytestEnabled": true,
+    "python.testing.unittestEnabled": false,
+    "python.testing.pytestArgs": [
+        "tests"
+    ],
+    // Editor settings
+    "editor.rulers": [
+        100
+    ],
+    "files.trimTrailingWhitespace": true,
+    "files.insertFinalNewline": true,
+    "files.trimFinalNewlines": true,
+    // Exclude from file explorer
+    "files.exclude": {
+        "**/__pycache__": true,
+        "**/*.pyc": true,
+        "**/.pytest_cache": true,
+        "**/.mypy_cache": true
+    }
+}
